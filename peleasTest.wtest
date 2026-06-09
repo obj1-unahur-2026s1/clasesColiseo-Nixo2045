@@ -1,0 +1,44 @@
+import gladiadores.*
+import armas.*
+import coliseo.*
+
+describe "group of tests for pepita" {
+
+  // Grupo de Gladiadores
+
+  
+  
+  // Armas y Armaduras
+  
+  const espada = new ArmaDeFilo(filo = 1, longitud = 10)
+  const mazo = new ArmaContundente(peso = 50)
+  const casco = new Casco()
+  const escudo = new Escudo()
+
+  // Gladiadores
+
+  const moleMoli = new Mirmillones(fuerza = 40, arma = espada, armadura = casco)
+  const maradona = new Dimachaerus(armas = [espada, mazo], destreza = 20)  
+
+  test "MoleMoli ataca a Maradona por lo que Maradona recibe daño quedando con 50 de vida." {
+    moleMoli.atacar(maradona)
+  
+    assert.equals(60, maradona.vida())
+  }
+
+  test "MoleMoli pelea con Maradona, por lo que lo ataca y luego Maradona hace un contrataque" {
+    moleMoli.pelearCon(maradona)
+
+    assert.equals(60, maradona.vida())
+    assert.equals(55, moleMoli.vida())
+  }
+
+}
+
+// Poder de ataque de arma de MoleMoli es de 60
+// Poder de atauqe de arma de Maradona es de 70
+// Poder de defensa de Maradona es de 10
+// Poder de defensa de MoleMoli es de 25
+// Si MoleMoli ataca a Maradona lo deja con 60 de vida, ya que el daño calculado es 50.
+// Si Maradona ataca a MoleMoli lo deja con 55 de vida, ya que el daño calculado es de 45.
+// 
